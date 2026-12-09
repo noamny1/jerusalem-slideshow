@@ -41,14 +41,26 @@ body, html {
   z-index: 10;
   pointer-events: none;
 }
+#start-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2em;
+  z-index: 20;
+  cursor: pointer;
+  text-align: center;
+}
 </style>
 </head>
 <body>
 <div id="slideshow"></div>
 <div id="overlay">ירושלים - עיר הקודש</div>
-<audio id="bgmusic" loop autoplay>
-  <source src="https://cdn.pixabay.com/download/audio/2025/01/06/09-26-58-427.mp3?filename=israel-music-jewish-hebrew-klezmer-hanukkah-background-intro-theme-284416.mp3" type="audio/mpeg">
-</audio>
+<div id="start-overlay">לחץ כדי להתחיל<br>מסך מלא + מוזיקה</div>
+<audio id="bgmusic" loop></audio>
 
 <script>
 // רשימת תמונות ירושלים איכותיות (Unsplash - חינמיות)
@@ -125,7 +137,7 @@ function nextSlide() {
 // Change every 8 seconds
 setInterval(nextSlide, 8000);
 
-// Fullscreen on load / click
+// Fullscreen
 function enterFullscreen() {
   const el = document.documentElement;
   if (el.requestFullscreen) el.requestFullscreen();
@@ -133,10 +145,35 @@ function enterFullscreen() {
   else if (el.msRequestFullscreen) el.msRequestFullscreen();
 }
 
-document.body.addEventListener('click', enterFullscreen);
-window.addEventListener('load', () => {
-  setTimeout(enterFullscreen, 1000);
-  document.getElementById('bgmusic').play().catch(e => console.log('Autoplay blocked', e));
+// Music playlist: cinematic piano (Einaudi style) + epic orchestral (Zimmer style)
+const musicTracks = [
+  "https://archive.org/download/cinematicpianofiles/Cinematic%20Piano%20-%20Chilling%20with%20the%20Piano.mp3",
+  "https://archive.org/download/soundcloud-200823225/Cinematic_Piano_-_No_Copyright_Emotional_Background_Music_For_Videos_Films-200823225.mp3",
+  "https://archive.org/download/ActionCinematicMusic/Dramatic%20Epic%20Cinematic.mp3"
+];
+let currentTrack = 0;
+const audio = document.getElementById('bgmusic');
+
+function playNextTrack() {
+  audio.src = musicTracks[currentTrack];
+  audio.play().catch(e => console.log('Play error', e));
+  currentTrack = (currentTrack + 1) % musicTracks.length;
+}
+
+audio.addEventListener('ended', playNextTrack);
+
+// Start on click
+document.getElementById('start-overlay').addEventListener('click', () => {
+  enterFullscreen();
+  playNextTrack();
+  document.getElementById('start-overlay').style.display = 'none';
+});
+
+// Also allow body click after start
+document.body.addEventListener('click', () => {
+  if (document.getElementById('start-overlay').style.display === 'none') {
+    enterFullscreen();
+  }
 });
 </script>
 </body>
