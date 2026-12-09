@@ -64,62 +64,71 @@ body, html {
 <audio id="bgmusic"></audio>
 
 <script>
-// רשימת תמונות ירושלים איכותיות (Unsplash - חינמיות)
-const photoIds = [
-  "1760953339901-36778b2ee2e9",
-  "1549575483-14686a641c28",
-  "1652395483424-a9daafac398b",
-  "1735956560009-9ae2b9e4e5e3",
-  "1566327482440-4a2ef1c2a3a5",
-  "1614517453351-6c1522fc7a56",
-  "1690537821621-ba9f3b96d771",
-  "1760013280765-45bcf11bcc32",
-  "1542743409-158c1d9b2c61",
-  "1643801511061-fe3882d29ed9",
-  "1519904981063-b0cf448d479e",
-  "1524661135-423995f22d0b",
-  "1539650116574-75c0c6d73a6e",
-  "1506905925346-21bda4d32df4",
-  "1469854523086-cc02fe5d8800",
-  "1488646953014-85cb44e25828",
-  "1476514525535-07fb3b4ae5f1",
-  "1523906834658-6e24ef2386f9",
-  "1491555103944-7c647fd857e6",
-  "1515542622106-78bda8ba0e5b",
-  "1528728329032-2972f65dfb3f",
-  "1533106497176-45ae19e68ba2",
-  "1542314831-068cd1dbfeeb",
-  "1555881400-74d7acaacd8b",
-  "1564507592333-c60657eea523",
-  "1578662996442-48f60103fc96",
-  "1587595431973-160d0d94add1",
-  "1591608971362-f08b2a75731a",
-  "1601581875309-fafbf2d45ed9",
-  "1613395877344-13d4a8e0d49e",
-  "1621275471769-e6aa344546d5",
-  "1548013146-72479768bada",
-  "1558618666-fcd25c85cd64",
-  "1565008576549-57569a49371d",
-  "1571019613454-1cb2f99b2d8b",
-  "1582719478250-c89cae4dc85b",
-  "1596422846543-75c6fc197f07",
-  "1605640840605-14ac1855827b",
-  "1615800098779-1be32e60cca3",
-  "1625244724120-1fd1d34d00f6"
+// תמונות ממוקדות בירושלים + נופי ישראל (Unsplash + Pexels)
+const images = [
+  "https://images.unsplash.com/photo-1760953339901-36778b2ee2e9?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1704313789392-28bd58a3057f?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1643801511061-fe3882d29ed9?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1711191553992-9e2599c5a791?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1549575483-14686a641c28?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1542743409-158c1d9b2c61?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1735956560009-9ae2b9e4e5e3?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1763966461585-41a652f12dd3?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1643556930022-ae2ecf779a50?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1777830801348-de775d3095f3?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1614517453351-6c1522fc7a56?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1589110887020-c2e372f301bc?auto=format&fit=crop&w=1920&q=80",
+  "https://images.pexels.com/photos/30284227/pexels-photo-30284227.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "https://images.pexels.com/photos/25947277/pexels-photo-25947277.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "https://images.pexels.com/photos/38431289/pexels-photo-38431289.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "https://images.pexels.com/photos/21628877/pexels-photo-21628877.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "https://images.pexels.com/photos/33613909/pexels-photo-33613909.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "https://images.pexels.com/photos/38445997/pexels-photo-38445997.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "https://images.unsplash.com/photo-1529079875474-0a66a1f176d0?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1519074827740-07b432aab7b5?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1555376471-36c08d147ffa?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1629687738887-2820980da6f6?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1649693304920-b5d6df471044?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1643801510485-f24fcabbb453?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1643801512272-141c60a25a76?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1643801512217-57a4ff5248b3?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1574586594690-db2449286e33?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1598164258294-6a7d860c3268?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1614622762427-b3a374f3f6cc?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1767873806092-853861736207?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1652395483424-a9daafac398b?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1690537821621-ba9f3b96d771?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1760013280765-45bcf11bcc32?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1519904981063-b0cf448d479e?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1539650116574-75c0c6d73a6e?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1491555103944-7c647fd857e6?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1528728329032-2972f65dfb3f?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&w=1920&q=80"
 ];
 
-// Expand to exactly 100 by cycling
-const images = [];
+// Expand to ~100 by cycling the curated list
+const allImages = [];
 for (let i = 0; i < 100; i++) {
-  const id = photoIds[i % photoIds.length];
-  images.push(`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1920&q=80`);
+  allImages.push(images[i % images.length]);
 }
 
 const slideshow = document.getElementById('slideshow');
 let current = 0;
 
 // Create img elements
-images.forEach((src, index) => {
+allImages.forEach((src, index) => {
   const img = document.createElement('img');
   img.src = src;
   img.className = 'slide';
