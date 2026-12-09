@@ -44,23 +44,24 @@ body, html {
 #start-overlay {
   position: absolute;
   top: 0; left: 0; width: 100%; height: 100%;
-  background: rgba(0,0,0,0.7);
+  background: rgba(0,0,0,0.75);
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2em;
+  font-size: 2.2em;
   z-index: 20;
   cursor: pointer;
   text-align: center;
+  line-height: 1.4;
 }
 </style>
 </head>
 <body>
 <div id="slideshow"></div>
 <div id="overlay">ירושלים - עיר הקודש</div>
-<div id="start-overlay">לחץ כדי להתחיל<br>מסך מלא + מוזיקה</div>
-<audio id="bgmusic" loop></audio>
+<div id="start-overlay">לחץ כאן כדי להתחיל<br>מסך מלא + מוזיקה</div>
+<audio id="bgmusic"></audio>
 
 <script>
 // רשימת תמונות ירושלים איכותיות (Unsplash - חינמיות)
@@ -153,10 +154,14 @@ const musicTracks = [
 ];
 let currentTrack = 0;
 const audio = document.getElementById('bgmusic');
+audio.volume = 0.7;
 
 function playNextTrack() {
   audio.src = musicTracks[currentTrack];
-  audio.play().catch(e => console.log('Play error', e));
+  const playPromise = audio.play();
+  if (playPromise !== undefined) {
+    playPromise.catch(e => console.log('Play error', e));
+  }
   currentTrack = (currentTrack + 1) % musicTracks.length;
 }
 
