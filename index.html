@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ירושלים - מצגת מלאה</title>
+<style>
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: Arial, sans-serif;
+}
+#slideshow {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+.slide.active {
+  opacity: 1;
+}
+#overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 1.5em;
+  text-shadow: 2px 2px 4px #000;
+  z-index: 10;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+<div id="slideshow"></div>
+<div id="overlay">ירושלים - עיר הקודש</div>
+<audio id="bgmusic" loop autoplay>
+  <source src="https://cdn.pixabay.com/download/audio/2025/01/06/09-26-58-427.mp3?filename=israel-music-jewish-hebrew-klezmer-hanukkah-background-intro-theme-284416.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// רשימת תמונות ירושלים איכותיות (Unsplash - חינמיות)
+const photoIds = [
+  "1760953339901-36778b2ee2e9",
+  "1549575483-14686a641c28",
+  "1652395483424-a9daafac398b",
+  "1735956560009-9ae2b9e4e5e3",
+  "1566327482440-4a2ef1c2a3a5",
+  "1614517453351-6c1522fc7a56",
+  "1690537821621-ba9f3b96d771",
+  "1760013280765-45bcf11bcc32",
+  "1542743409-158c1d9b2c61",
+  "1643801511061-fe3882d29ed9",
+  "1519904981063-b0cf448d479e",
+  "1524661135-423995f22d0b",
+  "1539650116574-75c0c6d73a6e",
+  "1506905925346-21bda4d32df4",
+  "1469854523086-cc02fe5d8800",
+  "1488646953014-85cb44e25828",
+  "1476514525535-07fb3b4ae5f1",
+  "1523906834658-6e24ef2386f9",
+  "1491555103944-7c647fd857e6",
+  "1515542622106-78bda8ba0e5b",
+  "1528728329032-2972f65dfb3f",
+  "1533106497176-45ae19e68ba2",
+  "1542314831-068cd1dbfeeb",
+  "1555881400-74d7acaacd8b",
+  "1564507592333-c60657eea523",
+  "1578662996442-48f60103fc96",
+  "1587595431973-160d0d94add1",
+  "1591608971362-f08b2a75731a",
+  "1601581875309-fafbf2d45ed9",
+  "1613395877344-13d4a8e0d49e",
+  "1621275471769-e6aa344546d5",
+  "1548013146-72479768bada",
+  "1558618666-fcd25c85cd64",
+  "1565008576549-57569a49371d",
+  "1571019613454-1cb2f99b2d8b",
+  "1582719478250-c89cae4dc85b",
+  "1596422846543-75c6fc197f07",
+  "1605640840605-14ac1855827b",
+  "1615800098779-1be32e60cca3",
+  "1625244724120-1fd1d34d00f6"
+];
+
+// Expand to exactly 100 by cycling
+const images = [];
+for (let i = 0; i < 100; i++) {
+  const id = photoIds[i % photoIds.length];
+  images.push(`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1920&q=80`);
+}
+
+const slideshow = document.getElementById('slideshow');
+let current = 0;
+
+// Create img elements
+images.forEach((src, index) => {
+  const img = document.createElement('img');
+  img.src = src;
+  img.className = 'slide';
+  if (index === 0) img.classList.add('active');
+  slideshow.appendChild(img);
+});
+
+const slides = document.querySelectorAll('.slide');
+
+function nextSlide() {
+  slides[current].classList.remove('active');
+  current = (current + 1) % slides.length;
+  slides[current].classList.add('active');
+}
+
+// Change every 8 seconds
+setInterval(nextSlide, 8000);
+
+// Fullscreen on load / click
+function enterFullscreen() {
+  const el = document.documentElement;
+  if (el.requestFullscreen) el.requestFullscreen();
+  else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  else if (el.msRequestFullscreen) el.msRequestFullscreen();
+}
+
+document.body.addEventListener('click', enterFullscreen);
+window.addEventListener('load', () => {
+  setTimeout(enterFullscreen, 1000);
+  document.getElementById('bgmusic').play().catch(e => console.log('Autoplay blocked', e));
+});
+</script>
+</body>
+</html>
